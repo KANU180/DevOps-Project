@@ -1,0 +1,27 @@
+# Use Ansible facts & prepare the hardware report of the Nodes
+
+---
+ - name: Play for preparing hardware report of the nodes
+   hosts: all
+   ignore_errors: yes
+   tasks:
+   - name: Gather facts & set custom variables
+     set_fact:
+       NO_OF_CPU: "{{ ansible_processor_vcpus }}"
+       MEMORY: "{{ ansible_memtotal_mb }}"
+       DISK: "{{ ansible_devices['sda']['size'] }}"
+
+   - name: Create an empty file hwreport.txt
+     file:
+       path: /tmp/hwreport.txt
+       state: touch
+       mode: u=rwx,g=r,o=r
+
+   - name: Copy the gathered facts into a file under "/tmp/hwreport.txt"
+     copy:
+       dest: /tmp/hwreport.txt
+       content: |
+         # harware report for "{{ inventory_hostname }}"
+         Processor={{ NO_OF_CPU }}
+         RAM={{ MEMORY }}
+         HDD={{ DISK }}

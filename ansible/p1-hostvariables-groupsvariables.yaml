@@ -1,0 +1,25 @@
+# Playbook Explaining Host & Group variables
+---
+ - name: Play 1 - Host variables
+   ignore_errors: true
+   hosts: webservers
+   tasks:
+   - name: Its a debug task for webserver
+     debug:
+       msg: "Accessing port is {{ port_no }}"
+
+ - name: Play 2 - Host variables
+   ignore_unreachable: true
+   hosts: dbservers
+   tasks:
+   - name: Its a debug task for dbserver
+     debug:
+       msg: "Accessing port is {{ port_no }}"
+
+ - name: Play 3 - Group variables
+   ignore_unreachable: true
+   hosts: production
+   tasks:
+   - name: Its a debug task for production
+     debug:
+       msg: "Accessing port is {{ ssh_port_no }}"

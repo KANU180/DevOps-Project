@@ -1,0 +1,7 @@
+# Call the APACHE ROLE to install webserver
+
+---
+ - name: Playbook to install apache webserver using roles
+   hosts: webservers
+   roles:
+     - apache

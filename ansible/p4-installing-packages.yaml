@@ -1,0 +1,31 @@
+# Playbook used to install multiple software packages in the Nodes
+# Use separate plays for different tasks
+---
+ - name: Play 1 - install packages php, mariadb in "dbservers" group
+   hosts: all
+   tasks:
+    - name: Task 1 - Installing php mariadb
+      yum:
+        name:
+        - php
+        - mariadb
+        state: present
+      when: inventory_hostname in groups['dbservers']
+
+ - name: Play 2 - Install http webserver in webserver group
+   hosts: all
+   tasks:
+   - name: Task 2 - Installing httpd webserver
+     yum:
+       name:
+        - httpd
+       state: present
+     when: inventory_hostname in groups['webservers']
+
+ - name: Play 3 - Update all the packages in all the groups
+   hosts: all
+   tasks:
+   - name: Task 3 - Update all packages
+     yum:
+       name: "*"
+       state: latest

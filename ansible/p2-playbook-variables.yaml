@@ -1,0 +1,28 @@
+# Playbook Explaining playbook variables
+---
+ - name: Play 1 - Playbook Variables
+   hosts: webservers
+   vars:
+      port_no: 8080
+   tasks:
+   - name: Its a debug task for webserver
+     debug:
+       msg: "Accessing port is {{ port_no }}"
+
+ - name: Play 2 - Host variables is overridded with playbook variables 
+   hosts: dbservers
+   vars:
+      port_no: 7070
+   tasks:
+   - name: Its a debug task for dbserver
+     debug:
+       msg: "Accessing port is {{ port_no }}"
+
+ - name: Play 3 - Group Variables is overridded with playbook variables
+   hosts: production
+   vars:
+      port_no: 3389
+   tasks:
+   - name: Its a debug task for dbserver
+     debug:
+       msg: "Accessing port is {{ port_no }}"

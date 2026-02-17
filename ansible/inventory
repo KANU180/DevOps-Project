@@ -1,0 +1,12 @@
+[webservers]
+node1.ansible.com port_no=80
+
+[dbservers]
+node2.ansible.com port_no=3401
+
+[production:children]
+webservers
+dbservers
+
+[production:vars]
+ssh_port_no=22

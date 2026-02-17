@@ -1,0 +1,36 @@
+# User Management | Creating Groups & Users in the managed nodes
+---
+ - name: Play 1 - Creating Groups& Users in Nodes
+   hosts: all
+   vars:
+      users:
+        - name: James
+          job: developer
+        - name: Mark
+          job: manager
+   tasks:
+      - name: Creating Developer Groups
+        group:
+          name: devops
+          state: present
+      - name: Creating Manager Groups
+        group:
+          name: leads
+          state: present
+      - name: Creating Development Users
+        user:
+          name: "{{ item.name }}"
+          groups: devops
+          state: present
+        when: item.job == "developer" and inventory_hostname in groups['webservers']
+        loop:
+          "{{ users }}"
+      - name: Creating Lead Users
+        user:
+          name: "{{ item.name }}"
+          groups: leads
+          state: present
+        when: item.job == "manager" and inventory_hostname in groups['dbservers']
+        loop:
+          "{{ users }}"
+
